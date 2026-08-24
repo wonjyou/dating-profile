@@ -133,11 +133,13 @@ p {
 }
 
 .hero__name {
+  grid-column: 1 / -1;
   font-size: clamp(3rem, 10vw, 8rem);
   color: var(--warm-sand);
 }
 
 .hero__hook {
+  grid-column: 1 / -1;
   max-width: 42ch;
   margin-top: 1.5rem;
   font-size: clamp(1rem, 1.4vw, 1.25rem);
@@ -145,6 +147,7 @@ p {
 }
 
 .hero__scroll {
+  grid-column: 1 / -1;
   display: inline-block;
   margin-top: 2.5rem;
   font-weight: 700;
