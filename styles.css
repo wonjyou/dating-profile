@@ -222,3 +222,54 @@ p {
   font-size: clamp(0.9rem, 1.1vw, 1.05rem);
   color: var(--warm-sand);
 }
+
+/* ---- Life in Motion Section ---- */
+.life__heading {
+  grid-column: 1 / -1;
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+
+.life__kicker {
+  grid-column: 1 / -1;
+  max-width: 60ch;
+  margin-top: 1rem;
+  margin-bottom: 2.5rem;
+  color: var(--peach-cream);
+}
+
+.life__item {
+  grid-column: span 4;
+  margin: 0 0 var(--layout-gap);
+}
+
+.life__item--wide {
+  grid-column: span 6;
+}
+
+.life__item img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.life__item--wide img {
+  aspect-ratio: 3 / 2;
+}
+
+.life__item figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--sunset-orange);
+  font-weight: 700;
+}
+
+@media (max-width: 1199px) {
+  .life__item { grid-column: span 4; }
+  .life__item--wide { grid-column: span 8; }
+}
+
+@media (max-width: 767px) {
+  .life__item, .life__item--wide { grid-column: 1 / -1; }
+}
