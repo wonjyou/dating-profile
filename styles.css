@@ -199,3 +199,26 @@ p {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---- Values Section ---- */
+.values__heading {
+  grid-column: 1 / -1;
+  font-size: clamp(2rem, 5vw, 4rem);
+  margin-bottom: 2rem;
+}
+
+.values__chips {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.values__chips li {
+  border: 1px solid var(--warm-sand);
+  border-radius: 999px;
+  padding: 0.6rem 1.25rem;
+  font-weight: 700;
+  font-size: clamp(0.9rem, 1.1vw, 1.05rem);
+  color: var(--warm-sand);
+}
