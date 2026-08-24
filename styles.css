@@ -350,3 +350,19 @@ p {
 @media (prefers-reduced-motion: reduce) {
   .marquee__track { animation: none; }
 }
+
+/* ---- What I'm Looking For Section ---- */
+.looking-for__heading {
+  grid-column: 1 / -1;
+  font-size: clamp(2rem, 5vw, 4rem);
+  margin-bottom: 2rem;
+}
+
+.looking-for__body {
+  grid-column: 1 / -1;
+  max-width: 68ch;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+}
