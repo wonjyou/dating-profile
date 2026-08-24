@@ -1,0 +1,103 @@
+/* ---- Reset ---- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; margin: 0; padding: 0; }
+
+/* ---- Design tokens ---- */
+:root {
+  --almost-black: #0a0a0a;
+  --warm-sand: #FEE9CE;
+  --peach-cream: #FFF3E2;
+  --coral-red: #EF5143;
+  --sunset-orange: #FFB261;
+  --dark-grey: #4E4E4E;
+
+  --layout-margin: 20px;
+  --layout-gap: 20px;
+  --layout-columns: 12;
+}
+
+@media (max-width: 1199px) {
+  :root { --layout-columns: 8; }
+}
+@media (max-width: 767px) {
+  :root { --layout-margin: 16px; --layout-gap: 16px; --layout-columns: 4; }
+}
+
+/* ---- Fonts ---- */
+@font-face {
+  font-family: 'Avantt';
+  src: url('assets/fonts/Avantt-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Avantt';
+  src: url('assets/fonts/Avantt-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Avantt';
+  src: url('assets/fonts/Avantt-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+
+:root {
+  --font-avantt: 'Avantt', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+body {
+  background-color: var(--almost-black);
+  color: var(--warm-sand);
+  font-family: var(--font-avantt);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+h1, h2, h3 {
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.05;
+}
+
+p {
+  margin: 0;
+  line-height: 1.5;
+  color: var(--peach-cream);
+}
+
+/* ---- Layout ---- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--layout-columns), minmax(0, 1fr));
+  column-gap: var(--layout-gap);
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: var(--layout-margin);
+}
+
+.section {
+  padding-block: clamp(48px, 8vw, 120px);
+}
+
+/* ---- Motion hooks (animated in Task 11) ---- */
+.reveal-line { overflow: hidden; }
+.reveal-line__inner { display: inline-block; transform: translateY(110%); }
+
+.reveal-img { overflow: hidden; }
+.reveal-img img { clip-path: inset(0 0 100% 0); transform: scale(1.08); }
+
+.word-mask {
+  background-image: linear-gradient(to right, var(--coral-red) 50%, rgba(239, 81, 67, 0.25) 50%);
+  background-size: 200% 100%;
+  background-position-x: 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
