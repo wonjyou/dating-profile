@@ -12,7 +12,6 @@ ul { list-style: none; margin: 0; padding: 0; }
   --peach-cream: #FFF3E2;
   --coral-red: #EF5143;
   --sunset-orange: #FFB261;
-  --dark-grey: #4E4E4E;
 
   --layout-margin: 20px;
   --layout-gap: 20px;
@@ -193,10 +192,6 @@ p {
   color: var(--sunset-orange);
 }
 
-.who-i-am__stats li::after {
-  content: '';
-}
-
 @media (max-width: 767px) {
   .who-i-am__body {
     grid-template-columns: 1fr;
@@ -245,20 +240,12 @@ p {
   margin: 0 0 var(--layout-gap);
 }
 
-.life__item--wide {
-  grid-column: span 6;
-}
-
 .life__item img {
   width: 100%;
   height: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: 4px;
-}
-
-.life__item--wide img {
-  aspect-ratio: 3 / 2;
 }
 
 .life__item figcaption {
@@ -270,11 +257,10 @@ p {
 
 @media (max-width: 1199px) {
   .life__item { grid-column: span 4; }
-  .life__item--wide { grid-column: span 8; }
 }
 
 @media (max-width: 767px) {
-  .life__item, .life__item--wide { grid-column: 1 / -1; }
+  .life__item { grid-column: 1 / -1; }
 }
 
 /* ---- The Furry Crew Section ---- */
