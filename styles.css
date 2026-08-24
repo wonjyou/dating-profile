@@ -151,3 +151,51 @@ p {
   color: var(--coral-red);
   border-bottom: 1px solid var(--coral-red);
 }
+
+/* ---- Who I Am Section ---- */
+.who-i-am__heading {
+  grid-column: 1 / -1;
+  font-size: clamp(2rem, 5vw, 4rem);
+  margin-bottom: 2.5rem;
+}
+
+.who-i-am__body {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(200px, 320px) 1fr;
+  gap: var(--layout-gap);
+  align-items: start;
+}
+
+.who-i-am__portrait {
+  border-radius: 4px;
+  object-fit: cover;
+  aspect-ratio: 3 / 4;
+}
+
+.who-i-am__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+}
+
+.who-i-am__stats {
+  grid-column: 1 / -1;
+  margin-top: 3rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  font-weight: 700;
+  color: var(--sunset-orange);
+}
+
+.who-i-am__stats li::after {
+  content: '';
+}
+
+@media (max-width: 767px) {
+  .who-i-am__body {
+    grid-template-columns: 1fr;
+  }
+}
