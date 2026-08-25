@@ -25,23 +25,40 @@
 <body>
   <main>
   <section id="hero" class="section hero">
-    <div class="hero__bg">
-      <img src="assets/img/hero-portrait.jpg" alt="Won J. You, portrait">
-    </div>
-    <div class="grid hero__content">
+    <div class="grid">
+      <div class="hero__masthead">
+        <span>A dating profile</span>
+        <span>Korean-American &middot; Designer &middot; INTJ &middot; Scorpio</span>
+      </div>
+
       <h1 class="reveal-line hero__name">
         <span class="reveal-line__inner">Won J. You</span>
       </h1>
-      <p class="hero__hook">
-        Korean-American designer, entrepreneur, and educator. Twenty years of
-        making things on the internet — now making a little more room for
-        real life.
-      </p>
-      <a class="hero__scroll" href="#who-i-am" aria-label="Scroll to Who I Am">Scroll ↓</a>
+
+      <div class="hero__lower">
+        <div class="hero__frame reveal-img">
+          <canvas class="hero__ticker" aria-hidden="true"></canvas>
+          <div class="hero__photo">
+            <img src="assets/img/hero-portrait.jpg" alt="Won J. You, portrait, shown uncropped">
+          </div>
+        </div>
+        <p class="hero__fig">Fig. 01 &mdash; Full frame, no crop.</p>
+
+        <div class="hero__side">
+          <p class="hero__hook">
+            Designer, educator, and entrepreneur in metro Atlanta. Two cats,
+            a dog, a gecko, and one motorcycle. Looking for the rare
+            combination of attraction, friendship, kindness, and ease.
+          </p>
+          <p class="hero__status">Straight &middot; Monogamous &middot; No kids &middot; Divorced</p>
+          <a class="hero__scroll" href="#who-i-am" aria-label="Scroll to Who I Am">Scroll ↓</a>
+        </div>
+      </div>
     </div>
   </section>
   <section id="who-i-am" class="section who-i-am">
     <div class="grid">
+      <p class="eyebrow"><span class="eyebrow__num">I &mdash;</span> About me</p>
       <h2 class="reveal-line who-i-am__heading">
         <span class="reveal-line__inner">Who I Am</span>
       </h2>
@@ -75,20 +92,57 @@
         </div>
       </div>
 
-      <ul class="who-i-am__stats">
-        <li>48</li>
-        <li>5'5&Prime; (165cm)</li>
-        <li>Atlanta, GA</li>
-        <li>Korean-American</li>
-        <li>INTJ</li>
-        <li>Scorpio</li>
-        <li>Divorced, no kids</li>
-        <li>He/him &middot; Straight</li>
-      </ul>
+      <div class="stats-block">
+        <p class="stats-block__eyebrow">The data</p>
+        <h3 class="stats-block__heading">Stats, plainly stated.</h3>
+        <div class="stats-block__grid">
+          <div class="stats-block__col">
+            <p class="stats-block__col-title">Vitals</p>
+            <ul>
+              <li>5'5&Prime;, 165cm</li>
+              <li>48 years old</li>
+              <li>Korean, US citizen</li>
+              <li>Generally fit</li>
+              <li>Blood type O</li>
+              <li>Full left sleeve, half right sleeve</li>
+            </ul>
+          </div>
+          <div class="stats-block__col">
+            <p class="stats-block__col-title">Status</p>
+            <ul>
+              <li>Divorced, no kids</li>
+              <li>Open to kids and adoption</li>
+              <li>Monogamy</li>
+              <li>He/him &middot; Straight</li>
+              <li>Love language: physical touch</li>
+            </ul>
+          </div>
+          <div class="stats-block__col">
+            <p class="stats-block__col-title">Geography</p>
+            <ul>
+              <li>Currently: metro Atlanta</li>
+              <li>Hometown: Chicago</li>
+              <li>Previously: Seoul, Chicago, New York, LA, Roanoke</li>
+              <li>14 countries so far</li>
+            </ul>
+          </div>
+          <div class="stats-block__col">
+            <p class="stats-block__col-title">Wiring</p>
+            <ul>
+              <li>INTJ</li>
+              <li>Scorpio</li>
+              <li>Postmodern Christian agnostic</li>
+              <li>Independent</li>
+              <li>MS Computer Science, UCLA; BS Math</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
   <section id="values" class="section values">
     <div class="grid">
+      <p class="eyebrow"><span class="eyebrow__num">II &mdash;</span> What I value</p>
       <h2 class="reveal-line values__heading">
         <span class="reveal-line__inner">What I Value</span>
       </h2>
@@ -109,6 +163,7 @@
   </section>
   <section id="life-in-motion" class="section life">
     <div class="grid">
+      <p class="eyebrow"><span class="eyebrow__num">III &mdash;</span> Hobbies</p>
       <h2 class="reveal-line life__heading">
         <span class="reveal-line__inner">Life in Motion</span>
       </h2>
@@ -117,38 +172,40 @@
         professorships, one patent, and a Mensa card I never use.
       </p>
 
-      <figure class="reveal-img life__item">
-        <img src="assets/img/street-portrait.jpg" alt="Won on a city street">
+      <figure class="reveal-img life__collage">
+        <div class="life__collage-main">
+          <img src="assets/img/street-portrait.jpg" alt="Won on a city street">
+        </div>
+        <div class="life__collage-inset">
+          <img src="assets/img/3dprint-vader.jpg" alt="3D-printed Star Wars figures">
+        </div>
+        <figcaption>Fig. 02 &mdash; Two wheels and a hot glue gun. Both keep me sane.</figcaption>
       </figure>
 
       <figure class="reveal-img life__item">
         <img src="assets/img/motorcycle-bw.jpg" alt="Won on his motorcycle">
-        <figcaption>Two wheels, wherever there's a road worth taking.</figcaption>
+        <figcaption>Fig. 03 &mdash; Wherever there's a road worth taking.</figcaption>
       </figure>
 
       <figure class="reveal-img life__item">
         <img src="assets/img/motorcycle-jacket.jpg" alt="Won in a leather jacket, holding a helmet">
-        <figcaption>Rides are mostly for the quiet.</figcaption>
+        <figcaption>Fig. 04 &mdash; Rides are mostly for the quiet.</figcaption>
       </figure>
 
       <figure class="reveal-img life__item">
         <img src="assets/img/travel-rome.jpg" alt="Won at the Colosseum in Rome">
-        <figcaption>14 countries in, and still not done.</figcaption>
+        <figcaption>Fig. 05 &mdash; 14 countries in, still not done.</figcaption>
       </figure>
 
       <figure class="reveal-img life__item">
         <img src="assets/img/3dprint-transformers.jpg" alt="3D-printed Transformers figures">
-        <figcaption>The newest obsession: 3D printing.</figcaption>
-      </figure>
-
-      <figure class="reveal-img life__item">
-        <img src="assets/img/3dprint-vader.jpg" alt="3D-printed Star Wars figures">
-        <figcaption>It escalates quickly.</figcaption>
+        <figcaption>Fig. 06 &mdash; The newest obsession.</figcaption>
       </figure>
     </div>
   </section>
   <section id="furry-crew" class="section furry">
     <div class="grid">
+      <p class="eyebrow"><span class="eyebrow__num">IV &mdash;</span> The furry crew</p>
       <h2 class="reveal-line furry__heading">
         <span class="reveal-line__inner">The Furry Crew</span>
       </h2>
@@ -160,80 +217,93 @@
 
       <figure class="reveal-img furry__item">
         <img src="assets/img/pets-warmth.jpg" alt="Won smiling, crouched with his dog">
+        <figcaption>Fig. 07</figcaption>
       </figure>
       <figure class="reveal-img furry__item">
         <img src="assets/img/pets-cats-sumie.jpg" alt="Ink-wash painting of the two cats">
-        <figcaption>The cats, painted.</figcaption>
+        <figcaption>Fig. 08 &mdash; The cats, painted.</figcaption>
       </figure>
       <figure class="reveal-img furry__item">
         <img src="assets/img/pets-dog-sumie.jpg" alt="Ink-wash painting of the dog">
-        <figcaption>The dog, painted.</figcaption>
+        <figcaption>Fig. 09 &mdash; The dog, painted.</figcaption>
       </figure>
     </div>
   </section>
-  <section id="fast-facts" class="section fast-facts">
-    <div class="marquee">
-      <div class="marquee__track">
-        <span>Fit short king.</span>
-        <span>Walking contradiction.</span>
-        <span>Tattoo sleeves, but not really a tattoo person.</span>
-        <span>INTJ who apparently doesn't read as an introvert.</span>
-        <span>Favorite recent build: a Hello Kitty Gundam.</span>
-        <span>Falls down Wikipedia holes regularly.</span>
-        <span>Tech optimist. Retrofuturist.</span>
-        <span>Sans-serif fonts, melancholy playlists, and my motorcycle.</span>
-      </div>
-      <div class="marquee__track" aria-hidden="true">
-        <span>Fit short king.</span>
-        <span>Walking contradiction.</span>
-        <span>Tattoo sleeves, but not really a tattoo person.</span>
-        <span>INTJ who apparently doesn't read as an introvert.</span>
-        <span>Favorite recent build: a Hello Kitty Gundam.</span>
-        <span>Falls down Wikipedia holes regularly.</span>
-        <span>Tech optimist. Retrofuturist.</span>
-        <span>Sans-serif fonts, melancholy playlists, and my motorcycle.</span>
+  <section id="fast-facts" class="section">
+    <div class="grid">
+      <div class="walking">
+        <p class="eyebrow"><span class="eyebrow__num">V &mdash;</span> What I'm like</p>
+        <h2 class="reveal-line walking__heading">
+          <span class="reveal-line__inner">A bit of a walking contradiction</span>
+        </h2>
+        <ul class="walking__list">
+          <li>I'm an INTJ, but most people probably wouldn't guess that I'm an introvert.</li>
+          <li>I have an affinity for sans-serif fonts, melancholy playlists, and riding my motorcycle.</li>
+          <li>Newly obsessed with 3D printing. One of my favorite recent builds is a Hello Kitty Gundam figure.</li>
+          <li>I'm a good listener, and I love spirited and thoughtful conversations.</li>
+          <li>I love anime and watching movies. We can trade our top favorites.</li>
+          <li>I get lost in Wikipedia holes all the time.</li>
+          <li>I'm a tech optimist and retrofuturist.</li>
+          <li>I wouldn't consider myself a foodie, but I have to confess that I take a lot of photos of my food for someone who isn't.</li>
+        </ul>
       </div>
     </div>
   </section>
   <section id="looking-for" class="section looking-for">
     <div class="grid">
+      <p class="eyebrow"><span class="eyebrow__num">VI &mdash;</span> My type</p>
       <h2 class="reveal-line looking-for__heading">
         <span class="reveal-line__inner">What I'm Looking For</span>
       </h2>
-      <div class="looking-for__body">
-        <p>
-          I'm looking for someone kind, emotionally mature, curious about the
-          world, and capable of both being silly and having a genuinely good
-          conversation. Someone who has her own interests and life but wants
-          to build something together if the chemistry is right.
-        </p>
-        <p>
-          I'm not looking for perfection, but <span class="word-mask">physical attraction is
-          important</span> to me. I'm a short man but I've dated women taller than
-          me, so height isn't an issue. I'm relatively fit, so I'd prefer my
-          partner also be in good shape. I'm looking for that rare
-          combination of attraction, friendship, kindness, and ease — the
-          person you can travel halfway around the world with and still enjoy
-          sitting next to at the airport when your flight gets delayed six
-          hours.
-        </p>
-        <p>
-          I'm divorced with no kids, so I'm not looking to get married again
-          unless we plan to have children together — otherwise I think a
-          couple can be committed without the formality of a marriage
-          certificate. At my age, I'm still open to having kids, but it's not
-          a must-have anymore.
-        </p>
+      <div class="looking-for__grid">
+        <div class="looking-for__body">
+          <p>
+            I'm looking for someone kind, emotionally mature, curious about the
+            world, and capable of both being silly and having a genuinely good
+            conversation. Someone who has her own interests and life but wants
+            to build something together if the chemistry is right.
+          </p>
+          <p>
+            I'm not looking for perfection, but <span class="word-mask">physical attraction is
+            important</span> to me. I'm a short man but I've dated women taller than
+            me, so height isn't an issue. I'm relatively fit, so I'd prefer my
+            partner also be in good shape. I'm looking for that rare
+            combination of attraction, friendship, kindness, and ease — the
+            person you can travel halfway around the world with and still enjoy
+            sitting next to at the airport when your flight gets delayed six
+            hours.
+          </p>
+          <p>
+            I'm divorced with no kids, so I'm not looking to get married again
+            unless we plan to have children together — otherwise I think a
+            couple can be committed without the formality of a marriage
+            certificate. At my age, I'm still open to having kids, but it's not
+            a must-have anymore.
+          </p>
+        </div>
+        <div class="looking-for__you">
+          <p class="looking-for__you-label">You</p>
+          <ul class="looking-for__you-list">
+            <li>Open to all nationalities or ethnicities — I've dated many races and people from all backgrounds.</li>
+            <li>Generally speaking, I'd prefer if you were younger than me.</li>
+            <li>Mutual physical attraction is important to me, so I'd prefer that you're healthy and take care of yourself.</li>
+            <li>Warm, kind, curious, and emotionally intelligent.</li>
+            <li>Down for deep convos, open-minded, and not afraid to have a difference of opinion.</li>
+            <li>Not materialistic. A spiritual side, not necessarily religious.</li>
+            <li>Bonus points if you like MOBAs like Wild Rift or Mobile Legends.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
   <section id="contact" class="section contact">
     <div class="grid">
+      <p class="eyebrow"><span class="eyebrow__num">VII &mdash;</span> Let's talk</p>
       <h2 class="reveal-line contact__heading">
-        <span class="reveal-line__inner">Get In Touch</span>
+        <span class="reveal-line__inner">Let's Talk</span>
       </h2>
       <p class="contact__body">
-        If any of this sounds like your kind of person, say hello.
+        If you're into a chill, intellectual with a design mind, let's talk.
       </p>
       <ul class="contact__links">
         <li>
@@ -243,6 +313,11 @@
           <span class="contact__discord">Discord: @wrathka</span>
         </li>
       </ul>
+      <div class="contact__footer">
+        <span>Won J. You</span>
+        <span>A dating profile, set in Fraunces &amp; Avantt</span>
+        <span>End</span>
+      </div>
     </div>
   </section>
   </main>

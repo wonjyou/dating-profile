@@ -92,3 +92,187 @@ try {
   console.error('Animation setup failed, revealing content statically:', err);
   revealAll();
 }
+
+// --- Hero ticker frame: a continuous marquee running around the perimeter
+// of the hero photo frame, adapted from TickerFrame (C:\Web\VibeCoding\
+// TickerFrame\index.html) — same top→right→bottom→left path-walking
+// technique, but scoped to one element's bounding box via ResizeObserver
+// instead of the whole viewport. Wrapped in its own try/catch and gated on
+// canvas support so a failure here never affects the rest of the page —
+// the frame's coral-red CSS background (styles.css .hero__frame) is the
+// static fallback if this can't run. ---
+try {
+  const frameEl = document.querySelector('.hero__frame');
+  const canvas = document.querySelector('.hero__ticker');
+
+  if (frameEl && canvas && canvas.getContext) {
+    const ctx = canvas.getContext('2d');
+    const FRAME = 16;
+    const HALF = FRAME / 2;
+    const TICKER = '#EF5143'; // var(--coral-red)
+    const INK = '#0a0a0a'; // var(--almost-black)
+    const FONT_SIZE = 11;
+    const LETTER_SPACING = 1.2;
+    const PX_PER_SEC = 46;
+    const MESSAGE =
+      'WON J. YOU · A DATING PROFILE · DESIGNER · EDUCATOR · ENTREPRENEUR · ATLANTA, GA · FULL FRAME, NO CROP · ';
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let offset = 0;
+    let lastTime = 0;
+    let unitWidth = 0;
+    let glyphs = [];
+    let raf = 0;
+
+    function font() {
+      return `700 ${FONT_SIZE}px "Avantt", system-ui, sans-serif`;
+    }
+
+    function measureMessage() {
+      ctx.font = font();
+      glyphs = [];
+      let x = 0;
+      for (const char of MESSAGE) {
+        const w = ctx.measureText(char).width + LETTER_SPACING;
+        glyphs.push({ char, width: w });
+        x += w;
+      }
+      unitWidth = x;
+    }
+
+    function resize() {
+      const rect = frameEl.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      if (width < 1 || height < 1) return;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      measureMessage();
+      render();
+    }
+
+    function perimeter() {
+      return 2 * (width + height - 2 * FRAME);
+    }
+
+    function pointOnPath(s) {
+      const top = width - FRAME;
+      const right = height - FRAME;
+      const bottom = width - FRAME;
+      const left = height - FRAME;
+      const p = top + right + bottom + left;
+      s = ((s % p) + p) % p;
+
+      if (s < top) {
+        return { x: HALF + s, y: HALF, angle: 0 };
+      }
+      s -= top;
+      if (s < right) {
+        return { x: width - HALF, y: HALF + s, angle: Math.PI / 2 };
+      }
+      s -= right;
+      if (s < bottom) {
+        return { x: width - HALF - s, y: height - HALF, angle: Math.PI };
+      }
+      s -= bottom;
+      return { x: HALF, y: height - HALF - s, angle: -Math.PI / 2 };
+    }
+
+    function paintFrame() {
+      ctx.fillStyle = TICKER;
+      ctx.fillRect(0, 0, width, FRAME);
+      ctx.fillRect(width - FRAME, 0, FRAME, height);
+      ctx.fillRect(0, height - FRAME, width, FRAME);
+      ctx.fillRect(0, 0, FRAME, height);
+    }
+
+    function clipToFrame() {
+      ctx.beginPath();
+      ctx.rect(0, 0, width, height);
+      ctx.rect(FRAME, FRAME, width - FRAME * 2, height - FRAME * 2);
+      ctx.clip('evenodd');
+    }
+
+    function paintText() {
+      if (!unitWidth) return;
+
+      const loop = perimeter();
+      const startS = (offset % unitWidth) - unitWidth;
+      const copies = Math.ceil((loop - startS) / unitWidth) + 1;
+
+      ctx.save();
+      clipToFrame();
+      ctx.fillStyle = INK;
+      ctx.font = font();
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left';
+
+      let s = startS;
+      for (let copy = 0; copy < copies; copy++) {
+        for (let i = 0; i < glyphs.length; i++) {
+          const { char, width: gw } = glyphs[i];
+          const center = s + gw / 2;
+
+          if (center > loop + gw) {
+            ctx.restore();
+            return;
+          }
+          if (center >= -gw) {
+            const pt = pointOnPath(center);
+            ctx.save();
+            ctx.translate(pt.x, pt.y);
+            ctx.rotate(pt.angle);
+            ctx.fillText(char, -gw / 2 + LETTER_SPACING / 2, 0);
+            ctx.restore();
+          }
+
+          s += gw;
+        }
+      }
+      ctx.restore();
+    }
+
+    function render() {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+      paintFrame();
+      paintText();
+    }
+
+    function draw(now) {
+      if (!lastTime) lastTime = now;
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      if (!reduceMotion.matches) {
+        offset += PX_PER_SEC * dt;
+      }
+
+      render();
+      raf = requestAnimationFrame(draw);
+    }
+
+    function start() {
+      cancelAnimationFrame(raf);
+      lastTime = 0;
+      resize();
+      raf = requestAnimationFrame(draw);
+    }
+
+    const resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(frameEl);
+
+    start();
+    document.fonts.ready.then(start);
+  }
+} catch (err) {
+  // The hero frame keeps its static coral-red CSS background either way —
+  // losing the ticker animation never hides the photo itself.
+  console.error('Hero ticker frame failed to start:', err);
+}
