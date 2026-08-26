@@ -264,6 +264,16 @@ p { margin: 0; }
      photo's row (grid-template-rows: auto auto minmax(0,1fr)) keeps its
      original share of the viewport instead of getting squeezed. */
   #top { padding-top: 96px !important; min-height: calc(100vh + 96px) !important; }
+
+  /* Cap each section's 12-col content grid at 1600px and center it, so
+     text/images don't keep stretching wider on very large monitors.
+     Section backgrounds (hobbies' peach, stats' black, etc.) stay
+     full-bleed since this targets the inner grid, not the <section>. */
+  #page > section [style*="grid-template-columns:repeat(12"] {
+    max-width: 1600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
 
 a { color: var(--accent); text-decoration: none; }
