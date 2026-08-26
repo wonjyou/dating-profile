@@ -124,6 +124,93 @@ p { margin: 0; }
   color: var(--sunset-orange);
 }
 
+/* ---- Text-only info tooltip (e.g. height note) ---- */
+.infowrap { position: relative; display: inline-flex; align-items: center; }
+.infomark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-left: 8px;
+  border-radius: 9999px;
+  border: 1px solid currentColor;
+  opacity: 0.55;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: help;
+  flex-shrink: 0;
+}
+.infowrap:hover .infomark { opacity: 1; }
+.infotip {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  width: 220px;
+  padding: 10px 12px;
+  background: var(--almost-black);
+  color: var(--warm-sand);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-transform: none;
+  letter-spacing: normal;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.18s cubic-bezier(0.215, 0.61, 0.355, 1);
+  pointer-events: none;
+  z-index: 20;
+}
+.infowrap:hover .infotip { opacity: 1; visibility: visible; }
+
+/* ---- Desktop pill nav (fixed, floating, minified) ---- */
+.pill-nav {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  background: rgba(5, 5, 5, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 9999px;
+  padding: 8px 8px 8px 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+.pill-nav__link {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(254, 233, 206, 0.6);
+  white-space: nowrap;
+}
+.pill-nav__link:hover { color: var(--warm-sand); }
+.pill-nav__dm {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: var(--accent);
+  color: #FEE9CE;
+  padding: 8px 16px;
+  border-radius: 9999px;
+}
+.pill-nav__dm:hover { color: #FEE9CE; opacity: 0.9; }
+
+/* The in-page top nav row is superseded by the fixed pill on desktop;
+   it only reappears on mobile to host the hamburger toggle. */
+#top-nav-row { display: none !important; }
+@media (min-width: 861px) {
+  /* Reserve room below the fixed pill so the hero headline doesn't
+     start underneath it now that #top-nav-row no longer occupies space. */
+  #top { padding-top: 96px !important; }
+}
+
 a { color: var(--accent); text-decoration: none; }
 a:hover { color: var(--almost-black); }
 
@@ -306,7 +393,11 @@ img { display: block; }
      Red flags) can overflow narrow phones — let them wrap and stack. */
   section [style*="white-space:nowrap"] { white-space: normal !important; }
   section [style*="align-items:flex-start;gap:12px"] { flex-direction: column !important; gap: 8px !important; }
-  /* Hamburger menu replaces the inline nav row + DM link */
+  /* Hamburger menu replaces the inline nav row + DM link. The fixed
+     pill nav is desktop-only; mobile brings back #top-nav-row to host
+     the hamburger toggle. */
+  .pill-nav { display: none !important; }
+  #top-nav-row { display: grid !important; }
   .menu-toggle { display: flex; margin-left: auto; }
   .topnav-links, .topnav-dm { display: none !important; }
   /* The "/ Designer / Information Junkie / ..." tag list uses

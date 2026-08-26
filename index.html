@@ -32,8 +32,15 @@
     <div style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;white-space:nowrap;color:rgba(254,233,206,0.55)">My Dating Profile &nbsp;/&nbsp; Currently Accepting Applications</div>
   </div>
 
+  <nav id="pill-nav" class="pill-nav" aria-label="Primary">
+    <a class="pill-nav__link" href="#about">About me</a>
+    <a class="pill-nav__link" href="#hobbies">Hobbies</a>
+    <a class="pill-nav__link" href="#type">My type</a>
+    <a class="pill-nav__dm" href="#connect">Slide into my DM &#8599;</a>
+  </nav>
+
   <section id="top" style="padding:24px 40px 24px;min-height:100vh;display:grid;grid-template-rows:auto auto minmax(0,1fr);box-sizing:border-box">
-    <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;border-bottom:1px solid rgba(0,0,0,0.10);padding-bottom:16px">
+    <div id="top-nav-row" style="display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;border-bottom:1px solid rgba(0,0,0,0.10);padding-bottom:16px">
       <div>
         <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
           <span></span><span></span><span></span>
@@ -100,7 +107,7 @@
       <h2 class="reveal-line" style="grid-column:1 / span 8;margin:0;font-weight:800;font-size:calc(96px * var(--dscale));line-height:0.9;letter-spacing:-0.04em"><span class="reveal-line__inner">By the Numbers</span></h2>
     </div>
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:32px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:28px">
-      <div><div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#FFB261;padding-bottom:8px">Height</div><div style="font-size:calc(30px * var(--dscale));font-weight:800;letter-spacing:-0.03em">5&#39;5&quot;</div></div>
+      <div><div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#FFB261;padding-bottom:8px">Height</div><div style="font-size:calc(30px * var(--dscale));font-weight:800;letter-spacing:-0.03em"><span class="infowrap">5&#39;5&quot;<span class="infomark">?</span><span class="infotip">Height doesn&#39;t matter to me. I hope it doesn&#39;t for you too.</span></span></div></div>
       <div><div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#FFB261;padding-bottom:8px">Age</div><div style="font-size:calc(30px * var(--dscale));font-weight:800;letter-spacing:-0.03em">48</div></div>
       <div><div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#FFB261;padding-bottom:8px">Based</div><div style="font-size:calc(30px * var(--dscale));font-weight:800;letter-spacing:-0.03em">ATL</div></div>
       <div><div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#FFB261;padding-bottom:8px">From</div><div style="font-size:calc(30px * var(--dscale));font-weight:800;letter-spacing:-0.03em">Chicago</div></div>
@@ -194,14 +201,14 @@
       <div style="grid-column:1 / span 7;grid-row:6;display:flex;align-items:center;font-size:calc(min(64px, 5.4vw) * var(--dscale));font-weight:800;text-transform:uppercase;letter-spacing:0.06em;line-height:1">Nature / Hiking</div>
       <img src="assets/img/gym.jpg" alt="Lifting" data-zoom style="cursor:zoom-in;grid-column:9;grid-row:6;width:100%;height:100%;object-fit:cover;filter:var(--port)">
 
-      <img src="assets/img/print-vader.jpg" alt="3D printed figures" data-zoom style="cursor:zoom-in;grid-column:2;grid-row:7;width:100%;height:100%;object-fit:cover">
+      <img src="assets/img/motorcycle-riding.jpg" alt="Riding the motorcycle" data-zoom style="cursor:zoom-in;grid-column:2;grid-row:7;width:100%;height:100%;object-fit:cover;filter:var(--port)">
       <div style="grid-column:4 / span 6;grid-row:7;display:flex;align-items:center;font-size:calc(min(64px, 5.4vw) * var(--dscale));font-weight:800;text-transform:uppercase;letter-spacing:0.06em;line-height:1">Motorcycle</div>
 
       <div style="grid-column:1 / span 6;grid-row:8;display:flex;align-items:center;font-size:calc(min(64px, 5.4vw) * var(--dscale));font-weight:800;text-transform:uppercase;letter-spacing:0.06em;line-height:1;color:var(--accent)">Vibecoding</div>
-      <img src="assets/img/motorcycle.jpg" alt="On the motorcycle" data-zoom style="cursor:zoom-in;grid-column:8;grid-row:8;width:100%;height:100%;object-fit:cover;filter:var(--port)">
-      <img src="assets/img/dog.jpg" alt="Goldie the dog" data-zoom style="cursor:zoom-in;grid-column:9;grid-row:8;width:100%;height:100%;object-fit:cover">
+      <img src="assets/img/photography-bw.jpg" alt="Late night at the diner counter" data-zoom style="cursor:zoom-in;grid-column:8;grid-row:8;width:100%;height:100%;object-fit:cover">
+      <img src="assets/img/puddle.jpg" alt="Reflection in a street puddle" data-zoom style="cursor:zoom-in;grid-column:9;grid-row:8;width:100%;height:100%;object-fit:cover">
 
-      <img src="assets/img/hello-kitty-gundam.jpg" alt="Hello Kitty Gundam print" data-zoom style="cursor:zoom-in;grid-column:2;grid-row:9;width:100%;height:100%;object-fit:cover">
+      <img src="assets/img/rooftop-portrait.jpg" alt="On a rooftop" data-zoom style="cursor:zoom-in;grid-column:2;grid-row:9;width:100%;height:100%;object-fit:cover;filter:var(--port)">
       <div style="grid-column:4 / span 6;grid-row:9;display:flex;align-items:center;font-size:calc(min(64px, 5.4vw) * var(--dscale));font-weight:800;text-transform:uppercase;letter-spacing:0.06em;line-height:1">Anime</div>
     </div>
   </section>
@@ -215,14 +222,14 @@
     <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:20px">
       <div style="grid-column:1 / span 2;font-size:12px;font-weight:700;letter-spacing:-0.02em;text-transform:uppercase">Fun facts</div>
       <div style="grid-column:3 / span 4;display:flex;flex-direction:column;gap:12px">
-        <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:-0.02em;color:var(--accent)">Things that sound fake but aren&#39;t</div>
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:-0.02em;color:var(--accent)">Things that hopefully make me interesting</div>
         <div style="border-top:1px solid rgba(0,0,0,0.10);padding:10px 0;font-size:18px;line-height:1.4">I have traveled to 14 countries so far: Italy, England, France, Japan, Thailand, South Korea, Dominican Republic, Costa Rica, Canada, Mexico, Jamaica, Netherlands, Bahamas, Cuba</div>
         <div style="border-top:1px solid rgba(0,0,0,0.10);padding:10px 0;font-size:18px;line-height:1.4">I&#39;ve been a professor at 2 universities: GSU and SCAD</div>
         <div style="border-top:1px solid rgba(0,0,0,0.10);padding:10px 0;font-size:18px;line-height:1.4">I was a member of Mensa</div>
         <div style="border-top:1px solid rgba(0,0,0,0.10);padding:10px 0;font-size:18px;line-height:1.4">I got a black belt in Tae Kwon Do as a teenager</div>
         <div style="border-top:1px solid rgba(0,0,0,0.10);padding:10px 0;font-size:18px;line-height:1.4">I&#39;ve gone skydiving multiple times</div>
+        <div style="border-top:1px solid rgba(0,0,0,0.10);padding:10px 0;font-size:18px;line-height:1.4">I&#39;ve flown a plane</div>
         <div style="border-top:1px solid rgba(0,0,0,0.10);padding:10px 0;font-size:18px;line-height:1.4">I&#39;ve had well over 16 addresses in my lifetime</div>
-        <div style="border-top:1px solid rgba(0,0,0,0.10);padding:10px 0;font-size:18px;line-height:1.4">I&#39;m an award-winning designer</div>
         <div style="border-top:1px solid rgba(0,0,0,0.10);padding:10px 0;font-size:18px;line-height:1.4">I was once approached to make a website for Val Kilmer</div>
       </div>
       <div style="grid-column:8 / span 5">
@@ -279,11 +286,11 @@
       </div>
       <div style="grid-column:5 / span 4;display:grid;align-content:start;gap:16px;padding:24px 24px 0 0;border-right:1px solid rgba(0,0,0,0.10)">
         <div style="font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:var(--accent)">02</div>
-        <p style="margin:0;font-size:calc(28px * var(--dscale));font-weight:700;line-height:1.15;letter-spacing:-0.03em;text-wrap:pretty">I have a patent.</p>
+        <p style="margin:0;font-size:calc(28px * var(--dscale));font-weight:700;line-height:1.15;letter-spacing:-0.03em;text-wrap:pretty">I once appeared as an extra in a Korean drama.</p>
       </div>
       <div style="grid-column:9 / span 4;display:grid;align-content:start;gap:16px;padding:24px 0 0 0">
         <div style="font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:var(--accent)">03</div>
-        <p style="margin:0;font-size:calc(28px * var(--dscale));font-weight:700;line-height:1.15;letter-spacing:-0.03em;text-wrap:pretty">I once appeared as an extra in a Korean drama.</p>
+        <p style="margin:0;font-size:calc(28px * var(--dscale));font-weight:700;line-height:1.15;letter-spacing:-0.03em;text-wrap:pretty">I have a patent.</p>
       </div>
     </div>
   </section>
@@ -291,7 +298,7 @@
   <section id="redflags" style="padding:64px 40px;border-top:1px solid rgba(0,0,0,0.10)">
     <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:20px;align-items:end;padding-bottom:28px">
       <div style="grid-column:1 / span 9;display:flex;align-items:flex-start;gap:12px">
-        <span style="font-size:calc(min(64px, 6vw) * var(--dscale));font-weight:800;letter-spacing:-0.045em;line-height:0.92;white-space:nowrap">My <span style="color:var(--accent)">red flags</span></span>
+        <span style="font-size:calc(min(64px, 6vw) * var(--dscale));font-weight:800;letter-spacing:-0.045em;line-height:0.92;white-space:nowrap">My <span style="color:var(--accent)">red flags</span> &#x1F6A9;</span>
         <span style="font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:var(--accent);padding-top:6px;white-space:nowrap">Better you hear it from me.</span>
       </div>
     </div>
