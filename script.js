@@ -10,9 +10,6 @@ function revealAll() {
   document.querySelectorAll('.reveal-img img').forEach((img) => {
     img.style.clipPath = 'inset(0 0 0% 0)';
   });
-  document.querySelectorAll('.word-mask').forEach((el) => {
-    el.style.backgroundPositionX = '0%';
-  });
 }
 
 try {
@@ -70,20 +67,6 @@ try {
           },
         }
       );
-    });
-
-    // --- Word-mask gradient fill, scrubbed with scroll ---
-    gsap.utils.toArray('.word-mask').forEach((el) => {
-      gsap.to(el, {
-        backgroundPositionX: '0%',
-        ease: 'none',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 80%',
-          end: 'top 40%',
-          scrub: true,
-        },
-      });
     });
   }
 } catch (err) {
@@ -275,4 +258,44 @@ try {
   // The hero frame keeps its static coral-red CSS background either way —
   // losing the ticker animation never hides the photo itself.
   console.error('Hero ticker frame failed to start:', err);
+}
+
+// --- Hobbies grid lightbox: click any [data-zoom] image to see it larger.
+// Plain click/Escape handling — a vanilla-JS stand-in for the Claude Design
+// canvas's reactive lightboxSrc state, since this site has no such runtime. ---
+try {
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+
+  if (lightbox && lightboxImg) {
+    let closeTimer = null;
+
+    function openLightbox(src, alt) {
+      clearTimeout(closeTimer);
+      lightbox.classList.remove('is-closing');
+      lightboxImg.src = src;
+      lightboxImg.alt = alt || 'Enlarged photo';
+      lightbox.hidden = false;
+    }
+
+    function closeLightbox() {
+      if (lightbox.hidden) return;
+      lightbox.classList.add('is-closing');
+      closeTimer = setTimeout(() => {
+        lightbox.hidden = true;
+        lightbox.classList.remove('is-closing');
+      }, 200);
+    }
+
+    document.querySelectorAll('img[data-zoom]').forEach((img) => {
+      img.addEventListener('click', () => openLightbox(img.getAttribute('src'), img.getAttribute('alt')));
+    });
+
+    lightbox.addEventListener('click', closeLightbox);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  }
+} catch (err) {
+  console.error('Hobbies lightbox failed to initialize:', err);
 }
