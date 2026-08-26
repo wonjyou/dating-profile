@@ -79,6 +79,14 @@
       <div style="grid-column:3 / span 5;display:flex;flex-direction:column;gap:20px;border-left:1px solid rgba(0,0,0,0.10);padding-left:24px">
         <p style="margin:0;font-size:calc(28px * var(--dscale));font-weight:700;line-height:1.15;letter-spacing:-0.03em;text-wrap:pretty">I&#39;m a Korean-American designer, entrepreneur, and educator who has spent the better part of 20 years making things on the internet. These days, I&#39;m trying to spend a little less time staring at screens and a little more time actually living.</p>
         <p style="margin:0;font-size:18px;line-height:1.45;letter-spacing:-0.01em">I&#39;m endlessly curious and have a few hobbies. I enjoy riding my motorcycle, hiking scenic nature trails, baking sourdough, 3D printing, traveling, watching movies, playing chess, and appreciating art and taking photos. I love good food, wandering around unfamiliar cities, hole-in-the-wall restaurants, museums, movies, and trips that have just enough planning to keep them from becoming disasters.</p>
+        <div class="audio-player" id="intro-audio-player">
+          <button class="audio-player__toggle" id="intro-audio-toggle" type="button" aria-label="Play intro audio">
+            <svg class="audio-player__icon audio-player__icon--play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13l11-6.5-11-6.5z"></path></svg>
+            <svg class="audio-player__icon audio-player__icon--pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" hidden><rect x="3" y="2" width="3.5" height="12"></rect><rect x="9.5" y="2" width="3.5" height="12"></rect></svg>
+          </button>
+          <div class="audio-player__bars" id="intro-audio-bars" role="slider" aria-label="Intro audio playback position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"></div>
+          <audio id="intro-audio" src="assets/audio/intro.m4a" preload="metadata"></audio>
+        </div>
       </div>
       <div style="grid-column:9 / span 4;display:grid;gap:20px;align-content:start;border-left:1px solid rgba(0,0,0,0.10);padding-left:24px">
         <figure class="reveal-img" style="margin:0">

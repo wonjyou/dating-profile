@@ -455,6 +455,108 @@ try {
   console.error('Red flag lottie failed to initialize:', err);
 }
 
+// --- Intro audio player (About me): renders a click-to-seek waveform
+// from the actual decoded audio peaks, falling back to a plain evenly-
+// spaced bar pattern if decoding fails (e.g. fetch blocked). ---
+try {
+  const player = document.getElementById('intro-audio-player');
+  const audio = document.getElementById('intro-audio');
+  const toggle = document.getElementById('intro-audio-toggle');
+  const playIcon = player && player.querySelector('.audio-player__icon--play');
+  const pauseIcon = player && player.querySelector('.audio-player__icon--pause');
+  const bars = document.getElementById('intro-audio-bars');
+  const BAR_COUNT = 56;
+
+  if (player && audio && toggle && playIcon && pauseIcon && bars) {
+    function renderBars(peaks) {
+      while (bars.firstChild) bars.removeChild(bars.firstChild);
+      const frag = document.createDocumentFragment();
+      peaks.forEach((p) => {
+        const bar = document.createElement('div');
+        bar.className = 'audio-player__bar';
+        bar.style.height = `${Math.round(p * 100)}%`;
+        frag.appendChild(bar);
+      });
+      bars.appendChild(frag);
+    }
+
+    function fallbackPeaks() {
+      // Gentle sine-based pattern so it still reads as a waveform even
+      // without decoded audio data.
+      return Array.from({ length: BAR_COUNT }, (_, i) =>
+        0.35 + 0.3 * Math.abs(Math.sin(i * 0.6)) + 0.2 * Math.abs(Math.sin(i * 0.17))
+      );
+    }
+
+    renderBars(fallbackPeaks());
+
+    (async () => {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const res = await fetch(audio.currentSrc || audio.src);
+        const arrayBuffer = await res.arrayBuffer();
+        const ctx = new AudioCtx();
+        const audioBuffer = await ctx.decodeAudioData(arrayBuffer);
+        const raw = audioBuffer.getChannelData(0);
+        const blockSize = Math.max(1, Math.floor(raw.length / BAR_COUNT));
+        const peaks = [];
+        for (let i = 0; i < BAR_COUNT; i++) {
+          const start = i * blockSize;
+          let sum = 0;
+          for (let j = 0; j < blockSize && start + j < raw.length; j++) {
+            sum += Math.abs(raw[start + j]);
+          }
+          peaks.push(sum / blockSize);
+        }
+        const max = Math.max(...peaks) || 1;
+        renderBars(peaks.map((p) => Math.max(0.14, p / max)));
+        ctx.close();
+      } catch (err) {
+        // Fallback bars already rendered — nothing further to do.
+      }
+    })();
+
+    function setPlaying(isPlaying) {
+      playIcon.hidden = isPlaying;
+      pauseIcon.hidden = !isPlaying;
+      toggle.setAttribute('aria-label', isPlaying ? 'Pause intro audio' : 'Play intro audio');
+    }
+
+    toggle.addEventListener('click', () => {
+      if (audio.paused) audio.play();
+      else audio.pause();
+    });
+    audio.addEventListener('play', () => setPlaying(true));
+    audio.addEventListener('pause', () => setPlaying(false));
+    audio.addEventListener('ended', () => setPlaying(false));
+
+    audio.addEventListener('timeupdate', () => {
+      if (!audio.duration) return;
+      const ratio = audio.currentTime / audio.duration;
+      const playedCount = Math.round(ratio * bars.children.length);
+      Array.from(bars.children).forEach((bar, i) => {
+        bar.classList.toggle('is-played', i < playedCount);
+      });
+      bars.setAttribute('aria-valuenow', Math.round(ratio * 100));
+    });
+
+    function seekFromEvent(clientX) {
+      const rect = bars.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+      if (audio.duration) audio.currentTime = ratio * audio.duration;
+    }
+    bars.addEventListener('click', (e) => seekFromEvent(e.clientX));
+    bars.addEventListener('keydown', (e) => {
+      if (!audio.duration) return;
+      if (e.key === 'ArrowRight') audio.currentTime = Math.min(audio.duration, audio.currentTime + 5);
+      if (e.key === 'ArrowLeft') audio.currentTime = Math.max(0, audio.currentTime - 5);
+    });
+  }
+} catch (err) {
+  console.error('Intro audio player failed to initialize:', err);
+}
+
 // --- Discord handle: no public profile URL exists for a plain Discord
 // username, so this copies the handle to the clipboard instead of linking
 // out, with brief "Copied" feedback. ---
