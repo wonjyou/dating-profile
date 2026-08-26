@@ -30,6 +30,9 @@
       </svg>
     </a>
     <div style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;white-space:nowrap;color:rgba(254,233,206,0.55)">My Dating Profile &nbsp;/&nbsp; Currently Accepting Applications</div>
+    <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 
   <nav id="pill-nav" class="pill-nav" aria-label="Primary">
@@ -40,20 +43,6 @@
   </nav>
 
   <section id="top" style="padding:24px 40px 24px;min-height:100vh;display:grid;grid-template-rows:auto auto minmax(0,1fr);box-sizing:border-box">
-    <div id="top-nav-row" style="display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;border-bottom:1px solid rgba(0,0,0,0.10);padding-bottom:16px">
-      <div>
-        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-      <nav class="topnav-links" style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px 32px;font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase">
-        <a class="topnav" href="#about">About me</a>
-        <a class="topnav" href="#hobbies">Hobbies</a>
-        <a class="topnav" href="#type">My type</a>
-      </nav>
-      <a class="topnav topnav-dm" href="#connect" style="justify-self:end;white-space:nowrap;font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;background:var(--accent);color:#FEE9CE;padding:10px 18px">Slide into my DM &#8599;</a>
-    </div>
-
     <nav id="mobile-nav" class="mobile-nav" hidden aria-label="Mobile">
       <button id="menu-close" class="mobile-nav__close" type="button" aria-label="Close menu">Close &#10005;</button>
       <a class="mobile-nav__link" href="#about">About me</a>
@@ -189,7 +178,7 @@
 
       <img src="assets/img/atlanta-map.jpg" alt="Map of Atlanta" data-zoom style="cursor:zoom-in;grid-column:2;grid-row:3;width:100%;height:100%;object-fit:cover">
       <div style="grid-column:4 / span 6;grid-row:3;display:flex;align-items:center;font-size:calc(min(64px, 5.4vw) * var(--dscale));font-weight:800;text-transform:uppercase;letter-spacing:0.06em;line-height:1">Traveling</div>
-      <img src="assets/img/portrait-car.jpg" alt="Portrait" data-zoom style="cursor:zoom-in;grid-column:11;grid-row:3;width:100%;height:100%;object-fit:cover;filter:var(--port)">
+      <img src="assets/img/motorcycle-jacket.jpg" alt="Leather jacket and helmet by the motorcycle" data-zoom style="cursor:zoom-in;grid-column:11;grid-row:3;width:100%;height:100%;object-fit:cover;filter:var(--port)">
 
       <div style="grid-column:1 / span 7;grid-row:4;display:flex;align-items:center;font-size:calc(min(64px, 5.4vw) * var(--dscale));font-weight:800;text-transform:uppercase;letter-spacing:0.06em;line-height:1">Photography</div>
       <img src="assets/img/cat.jpg" alt="Cat by the fireplace" data-zoom style="cursor:zoom-in;grid-column:9;grid-row:4;width:100%;height:100%;object-fit:cover">
@@ -199,7 +188,9 @@
       <div style="grid-column:4 / span 7;grid-row:5;display:flex;align-items:center;font-size:calc(min(64px, 5.4vw) * var(--dscale));font-weight:800;text-transform:uppercase;letter-spacing:0.06em;line-height:1">Art and Design</div>
 
       <div style="grid-column:1 / span 7;grid-row:6;display:flex;align-items:center;font-size:calc(min(64px, 5.4vw) * var(--dscale));font-weight:800;text-transform:uppercase;letter-spacing:0.06em;line-height:1">Nature / Hiking</div>
-      <img src="assets/img/gym.jpg" alt="Lifting" data-zoom style="cursor:zoom-in;grid-column:9;grid-row:6;width:100%;height:100%;object-fit:cover;filter:var(--port)">
+      <img src="assets/img/gym-box.jpg" alt="Hitting the heavy bag" data-zoom style="cursor:zoom-in;grid-column:9;grid-row:6;width:100%;height:100%;object-fit:cover;filter:var(--port)">
+      <img src="assets/img/tree.jpg" alt="Old oak tree in the woods" data-zoom style="cursor:zoom-in;grid-column:10;grid-row:6;width:100%;height:100%;object-fit:cover">
+      <img src="assets/img/waterfall.jpg" alt="Waterfall on a hike" data-zoom style="cursor:zoom-in;grid-column:11;grid-row:6;width:100%;height:100%;object-fit:cover">
 
       <img src="assets/img/motorcycle-riding.jpg" alt="Riding the motorcycle" data-zoom style="cursor:zoom-in;grid-column:2;grid-row:7;width:100%;height:100%;object-fit:cover;filter:var(--port)">
       <div style="grid-column:4 / span 6;grid-row:7;display:flex;align-items:center;font-size:calc(min(64px, 5.4vw) * var(--dscale));font-weight:800;text-transform:uppercase;letter-spacing:0.06em;line-height:1">Motorcycle</div>
@@ -298,7 +289,7 @@
   <section id="redflags" style="padding:64px 40px;border-top:1px solid rgba(0,0,0,0.10)">
     <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:20px;align-items:end;padding-bottom:28px">
       <div style="grid-column:1 / span 9;display:flex;align-items:flex-start;gap:12px">
-        <span style="font-size:calc(min(64px, 6vw) * var(--dscale));font-weight:800;letter-spacing:-0.045em;line-height:0.92;white-space:nowrap">My <span style="color:var(--accent)">red flags</span> &#x1F6A9;</span>
+        <span style="font-size:calc(min(64px, 6vw) * var(--dscale));font-weight:800;letter-spacing:-0.045em;line-height:0.92;white-space:nowrap;display:inline-flex;align-items:center;gap:0.15em">My <span style="color:var(--accent)">red flags</span><span id="redflag-lottie" style="display:inline-block;width:0.85em;height:0.85em" role="img" aria-label="Red flag"><span id="redflag-fallback" style="font-size:1em;line-height:1">&#x1F6A9;</span></span></span>
         <span style="font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:var(--accent);padding-top:6px;white-space:nowrap">Better you hear it from me.</span>
       </div>
     </div>

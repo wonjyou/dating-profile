@@ -331,13 +331,21 @@ try {
   const drawer = document.getElementById('mobile-nav');
 
   if (toggle && closeBtn && drawer) {
+    let closeTimer = null;
+
     function openMenu() {
+      window.clearTimeout(closeTimer);
       drawer.hidden = false;
+      // Force layout before adding the class so the opacity/transform
+      // transition actually runs instead of starting from its end state.
+      requestAnimationFrame(() => requestAnimationFrame(() => drawer.classList.add('is-open')));
       toggle.setAttribute('aria-expanded', 'true');
     }
     function closeMenu() {
-      drawer.hidden = true;
+      drawer.classList.remove('is-open');
       toggle.setAttribute('aria-expanded', 'false');
+      window.clearTimeout(closeTimer);
+      closeTimer = window.setTimeout(() => { drawer.hidden = true; }, 280);
     }
 
     toggle.addEventListener('click', openMenu);
@@ -399,6 +407,52 @@ try {
   }
 } catch (err) {
   console.error('Signature lottie failed to initialize:', err);
+}
+
+// --- Red flag Lottie: plays once, the first time it scrolls into view.
+// The static emoji fallback stays in the DOM until the animation is
+// confirmed running, same pattern as the signature above. ---
+try {
+  const container = document.getElementById('redflag-lottie');
+  const fallback = document.getElementById('redflag-fallback');
+
+  if (container && fallback && window.lottie) {
+    const anim = window.lottie.loadAnimation({
+      container,
+      renderer: 'svg',
+      loop: false,
+      autoplay: false,
+      path: 'assets/lottie/red-flag.json',
+    });
+
+    anim.addEventListener('DOMLoaded', () => {
+      fallback.style.display = 'none';
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        anim.goToAndStop(anim.totalFrames - 1, true);
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              anim.play();
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.5 }
+      );
+      observer.observe(container);
+    });
+
+    anim.addEventListener('data_failed', () => {
+      // fallback emoji stays visible — nothing to do
+    });
+  }
+} catch (err) {
+  console.error('Red flag lottie failed to initialize:', err);
 }
 
 // --- Discord handle: no public profile URL exists for a plain Discord
