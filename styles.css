@@ -94,6 +94,7 @@ p { margin: 0; }
 .railnav:hover { color: var(--warm-sand); }
 .topnav { color: var(--almost-black); }
 .topnav:hover { color: var(--accent); }
+.topnav-dm:hover { color: var(--almost-black) !important; opacity: 0.9; }
 
 /* ---- Hello Kitty Gundam tooltip ---- */
 .kittywrap { position: relative; display: inline-block; }
@@ -208,6 +209,14 @@ img { display: block; }
 }
 .social-icon:hover { color: var(--accent); }
 .social-icon svg { flex-shrink: 0; }
+.social-icon--copy {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-avantt);
+  cursor: pointer;
+}
+.social-icon--copy.is-copied { color: var(--accent); }
 
 /* ---- Mobile hamburger menu ---- */
 .menu-toggle {
@@ -270,7 +279,7 @@ img { display: block; }
 @media (max-width: 860px) {
   #page { padding-left: 0 !important; }
   #rail { position: static !important; width: 100% !important; height: auto !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; padding: 14px 20px !important; }
-  #rail > div[style*="writing-mode"] { writing-mode: horizontal-tb !important; transform: none !important; white-space: normal !important; text-align: right !important; max-width: 55vw !important; font-size: 10px !important; }
+  #rail > div[style*="writing-mode"] { display: none !important; }
   section { padding-left: 20px !important; padding-right: 20px !important; }
   #top { min-height: 0 !important; display: block !important; }
   #top h1 { font-size: 15vw !important; white-space: normal !important; }
@@ -298,6 +307,10 @@ img { display: block; }
   section [style*="white-space:nowrap"] { white-space: normal !important; }
   section [style*="align-items:flex-start;gap:12px"] { flex-direction: column !important; gap: 8px !important; }
   /* Hamburger menu replaces the inline nav row + DM link */
-  .menu-toggle { display: flex; }
+  .menu-toggle { display: flex; margin-left: auto; }
   .topnav-links, .topnav-dm { display: none !important; }
+  /* The "/ Designer / Information Junkie / ..." tag list uses
+     min(30px, 2.2vw) for desktop fluid sizing — 2.2vw of a phone-width
+     viewport is only 8-9px, unreadably small. Force a fixed floor. */
+  #top [style*="font-size:calc(min(30px"] { font-size: 18px !important; }
 }

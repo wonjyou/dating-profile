@@ -10,6 +10,9 @@ function revealAll() {
   document.querySelectorAll('.reveal-img img').forEach((img) => {
     img.style.clipPath = 'inset(0 0 0% 0)';
   });
+  document.querySelectorAll('#hobbies img[data-zoom]').forEach((img) => {
+    img.style.opacity = '1';
+  });
 }
 
 try {
@@ -68,6 +71,27 @@ try {
         }
       );
     });
+
+    // --- Hobbies grid: fade in as a batch, in randomized order, once the
+    // grid scrolls into view (a single trigger on the section, not one per
+    // image — the images are scattered across a tall 9-row grid, so a
+    // shared trigger is what lets them read as one randomized reveal
+    // instead of animating independently based on each one's own scroll
+    // position). ---
+    const hobbyImgs = gsap.utils.toArray('#hobbies img[data-zoom]');
+    if (hobbyImgs.length) {
+      gsap.set(hobbyImgs, { opacity: 0 });
+      gsap.to(hobbyImgs, {
+        opacity: 1,
+        duration: 0.6,
+        ease: 'power1.out',
+        stagger: { each: 0.05, from: 'random' },
+        scrollTrigger: {
+          trigger: '#hobbies',
+          start: 'top 75%',
+        },
+      });
+    }
   }
 } catch (err) {
   // If anything above throws (e.g. a vendor script failed to load),
@@ -327,4 +351,84 @@ try {
   }
 } catch (err) {
   console.error('Mobile menu failed to initialize:', err);
+}
+
+// --- Signature Lottie: plays the hand-drawn signature stroke once, the
+// first time it scrolls into view. The static signature-coral.svg stays
+// in the DOM as the immediate fallback (shown if lottie-web fails to load,
+// or by default until the animation is ready) and is only hidden once the
+// animation is confirmed running. ---
+try {
+  const container = document.getElementById('signature-lottie');
+  const fallback = document.getElementById('signature-fallback');
+
+  if (container && fallback && window.lottie) {
+    const anim = window.lottie.loadAnimation({
+      container,
+      renderer: 'svg',
+      loop: false,
+      autoplay: false,
+      path: 'assets/lottie/signature.json',
+    });
+
+    anim.addEventListener('DOMLoaded', () => {
+      fallback.style.display = 'none';
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        anim.goToAndStop(anim.totalFrames - 1, true);
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              anim.play();
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.5 }
+      );
+      observer.observe(container);
+    });
+
+    anim.addEventListener('data_failed', () => {
+      // fallback img stays visible — nothing to do
+    });
+  }
+} catch (err) {
+  console.error('Signature lottie failed to initialize:', err);
+}
+
+// --- Discord handle: no public profile URL exists for a plain Discord
+// username, so this copies the handle to the clipboard instead of linking
+// out, with brief "Copied" feedback. ---
+try {
+  const copyBtn = document.querySelector('.social-icon--copy');
+
+  if (copyBtn) {
+    const label = copyBtn.querySelector('[data-copy-label]');
+    const originalText = label.textContent;
+    let resetTimer = null;
+
+    copyBtn.addEventListener('click', async () => {
+      const text = copyBtn.getAttribute('data-copy');
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (err) {
+        console.error('Clipboard write failed:', err);
+        return;
+      }
+      clearTimeout(resetTimer);
+      copyBtn.classList.add('is-copied');
+      label.textContent = 'Copied!';
+      resetTimer = setTimeout(() => {
+        copyBtn.classList.remove('is-copied');
+        label.textContent = originalText;
+      }, 1600);
+    });
+  }
+} catch (err) {
+  console.error('Discord copy button failed to initialize:', err);
 }
