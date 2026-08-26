@@ -220,7 +220,10 @@ p { margin: 0; }
 .pill-nav {
   position: fixed;
   top: 16px;
-  left: 50%;
+  /* Center within the content area (viewport minus the 72px rail),
+     not the full viewport, so it doesn't skew left of the page's
+     visual center. Mobile hides this and drops the rail offset entirely. */
+  left: calc(50vw + 36px);
   transform: translateX(-50%);
   z-index: 50;
   display: flex;
@@ -448,7 +451,6 @@ img { display: block; }
      pill nav is desktop-only; mobile brings back #top-nav-row to host
      the hamburger toggle. */
   .pill-nav { display: none !important; }
-  #top-nav-row { display: grid !important; }
   .menu-toggle { display: flex; margin-left: auto; }
   /* The "/ Designer / Information Junkie / ..." tag list uses
      min(30px, 2.2vw) for desktop fluid sizing — 2.2vw of a phone-width

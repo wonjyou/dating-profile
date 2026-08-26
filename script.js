@@ -409,10 +409,10 @@ try {
   console.error('Signature lottie failed to initialize:', err);
 }
 
-// --- Red flag Lottie: plays once, the first time it scrolls into view.
-// Uses inline animationData (window.RED_FLAG_LOTTIE_DATA, loaded via
-// assets/lottie/red-flag.data.js) rather than lottie's path-based XHR
-// loader, so it doesn't depend on a network fetch succeeding. ---
+// --- Red flag Lottie: loops continuously once it first scrolls into
+// view. Uses inline animationData (window.RED_FLAG_LOTTIE_DATA, loaded
+// via assets/lottie/red-flag.data.js) rather than lottie's path-based
+// XHR loader, so it doesn't depend on a network fetch succeeding. ---
 try {
   const container = document.getElementById('redflag-lottie');
 
@@ -420,7 +420,7 @@ try {
     const anim = window.lottie.loadAnimation({
       container,
       renderer: 'svg',
-      loop: false,
+      loop: true,
       autoplay: false,
       animationData: window.RED_FLAG_LOTTIE_DATA,
     });
