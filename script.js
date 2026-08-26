@@ -299,3 +299,32 @@ try {
 } catch (err) {
   console.error('Hobbies lightbox failed to initialize:', err);
 }
+
+// --- Mobile hamburger menu: toggles the full-screen #mobile-nav drawer. ---
+try {
+  const toggle = document.getElementById('menu-toggle');
+  const closeBtn = document.getElementById('menu-close');
+  const drawer = document.getElementById('mobile-nav');
+
+  if (toggle && closeBtn && drawer) {
+    function openMenu() {
+      drawer.hidden = false;
+      toggle.setAttribute('aria-expanded', 'true');
+    }
+    function closeMenu() {
+      drawer.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+
+    toggle.addEventListener('click', openMenu);
+    closeBtn.addEventListener('click', closeMenu);
+    drawer.querySelectorAll('.mobile-nav__link').forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu();
+    });
+  }
+} catch (err) {
+  console.error('Mobile menu failed to initialize:', err);
+}

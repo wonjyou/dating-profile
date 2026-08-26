@@ -28,13 +28,17 @@
         <path d="M19.281 0.729492H11.7192L15.4507 10.2682L19.281 0.729492Z" fill="currentColor"></path>
       </svg>
     </a>
-    <div style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;white-space:nowrap;color:rgba(254,233,206,0.55)">Atlanta, GA &nbsp;/&nbsp; Currently Accepting Applications</div>
+    <div style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;white-space:nowrap;color:rgba(254,233,206,0.55)">My Dating Profile &nbsp;/&nbsp; Currently Accepting Applications</div>
   </div>
 
   <section id="top" style="padding:24px 40px 24px;min-height:100vh;display:grid;grid-template-rows:auto auto minmax(0,1fr);box-sizing:border-box">
     <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;border-bottom:1px solid rgba(0,0,0,0.10);padding-bottom:16px">
-      <div></div>
-      <nav style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px 32px;font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase">
+      <div>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <nav class="topnav-links" style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px 32px;font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase">
         <a class="topnav" href="#about">About me</a>
         <a class="topnav" href="#stats">Stats</a>
         <a class="topnav" href="#personality">Personality</a>
@@ -44,8 +48,21 @@
         <a class="topnav" href="#redflags">Red flags</a>
         <a class="topnav" href="#type">My type</a>
       </nav>
-      <a class="topnav" href="#connect" style="justify-self:end;white-space:nowrap;font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;border-bottom:1px solid #0A0A0A">Slide into my DM &#8599;</a>
+      <a class="topnav topnav-dm" href="#connect" style="justify-self:end;white-space:nowrap;font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;border-bottom:1px solid #0A0A0A">Slide into my DM &#8599;</a>
     </div>
+
+    <nav id="mobile-nav" class="mobile-nav" hidden aria-label="Mobile">
+      <button id="menu-close" class="mobile-nav__close" type="button" aria-label="Close menu">Close &#10005;</button>
+      <a class="mobile-nav__link" href="#about">About me</a>
+      <a class="mobile-nav__link" href="#stats">Stats</a>
+      <a class="mobile-nav__link" href="#personality">Personality</a>
+      <a class="mobile-nav__link" href="#hobbies">Hobbies</a>
+      <a class="mobile-nav__link" href="#receipts">Fun facts</a>
+      <a class="mobile-nav__link" href="#truths">Two truths</a>
+      <a class="mobile-nav__link" href="#redflags">Red flags</a>
+      <a class="mobile-nav__link" href="#type">My type</a>
+      <a class="mobile-nav__link mobile-nav__link--accent" href="#connect">Slide into my DM &#8599;</a>
+    </nav>
 
     <div style="height:0"></div>
 
@@ -215,6 +232,7 @@
         <div style="border-top:1px solid rgba(0,0,0,0.10);padding:10px 0;font-size:18px;line-height:1.4">I&#39;ve gone skydiving multiple times</div>
         <div style="border-top:1px solid rgba(0,0,0,0.10);padding:10px 0;font-size:18px;line-height:1.4">I&#39;ve had well over 16 addresses in my lifetime</div>
         <div style="border-top:1px solid rgba(0,0,0,0.10);padding:10px 0;font-size:18px;line-height:1.4">I&#39;m an award-winning designer</div>
+        <div style="border-top:1px solid rgba(0,0,0,0.10);padding:10px 0;font-size:18px;line-height:1.4">I was once approached to make a website for Val Kilmer</div>
       </div>
       <div style="grid-column:8 / span 5">
         <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:-0.02em;color:var(--accent);padding-bottom:16px">What I value</div>
@@ -238,19 +256,19 @@
     <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:20px;border-top:1px solid rgba(0,0,0,0.10);margin-top:48px;padding-top:24px">
       <div style="grid-column:1 / span 12;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--accent);padding-bottom:8px">Favorite movies</div>
       <div style="grid-column:1 / span 3;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start;min-width:0">
-        <div style="position:relative;width:100%;min-width:0;max-width:100%;aspect-ratio:2/3;overflow:hidden"><div class="movie-card__placeholder">Inception</div></div>
+        <div style="position:relative;width:100%;min-width:0;max-width:100%;aspect-ratio:2/3;overflow:hidden"><img src="assets/img/poster-inception.jpg" alt="Inception poster" style="width:100%;height:100%;object-fit:cover"></div>
         <div style="font-size:calc(28px * var(--dscale));font-weight:800;letter-spacing:-0.035em;line-height:1.05">Inception</div>
       </div>
       <div style="grid-column:4 / span 3;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start;min-width:0">
-        <div style="position:relative;width:100%;min-width:0;max-width:100%;aspect-ratio:2/3;overflow:hidden"><div class="movie-card__placeholder">The Matrix</div></div>
+        <div style="position:relative;width:100%;min-width:0;max-width:100%;aspect-ratio:2/3;overflow:hidden"><img src="assets/img/poster-matrix.webp" alt="The Matrix poster" style="width:100%;height:100%;object-fit:cover"></div>
         <div style="font-size:calc(28px * var(--dscale));font-weight:800;letter-spacing:-0.035em;line-height:1.05">The Matrix</div>
       </div>
       <div style="grid-column:7 / span 3;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start;min-width:0">
-        <div style="position:relative;width:100%;min-width:0;max-width:100%;aspect-ratio:2/3;overflow:hidden"><img src="assets/img/poster-500days.webp" alt="500 Days of Summer poster" style="width:100%;height:100%;object-fit:cover"></div>
+        <div style="position:relative;width:100%;min-width:0;max-width:100%;aspect-ratio:2/3;overflow:hidden"><img src="assets/img/poster-500days.jpg" alt="500 Days of Summer poster" style="width:100%;height:100%;object-fit:cover"></div>
         <div style="font-size:calc(28px * var(--dscale));font-weight:800;letter-spacing:-0.035em;line-height:1.05">500 Days of Summer</div>
       </div>
       <div style="grid-column:10 / span 3;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start;min-width:0">
-        <div style="position:relative;width:100%;min-width:0;max-width:100%;aspect-ratio:2/3;overflow:hidden"><div class="movie-card__placeholder">When Harry Met Sally</div></div>
+        <div style="position:relative;width:100%;min-width:0;max-width:100%;aspect-ratio:2/3;overflow:hidden"><img src="assets/img/poster-whenharrymetsally.jpg" alt="When Harry Met Sally poster" style="width:100%;height:100%;object-fit:cover"></div>
         <div style="font-size:calc(28px * var(--dscale));font-weight:800;letter-spacing:-0.035em;line-height:1.05">When Harry Met Sally</div>
       </div>
     </div>

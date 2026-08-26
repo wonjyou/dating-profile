@@ -189,24 +189,64 @@ a:hover { color: var(--almost-black); }
   object-fit: cover;
 }
 
-/* ---- Movie card without a poster asset ---- */
-.movie-card__placeholder {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
+img { display: block; }
+
+/* ---- Mobile hamburger menu ---- */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
   justify-content: center;
-  text-align: center;
-  padding: 12px;
+  gap: 5px;
+  width: 28px;
+  height: 24px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+.menu-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
   background: var(--almost-black);
-  color: var(--warm-sand);
-  font-weight: 800;
-  font-size: 20px;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
 }
 
-img { display: block; }
+.mobile-nav[hidden] { display: none; }
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  inset: 0;
+  background: var(--bg-nav);
+  color: var(--warm-sand);
+  z-index: 100;
+  padding: 20px 24px 32px;
+  gap: 4px;
+  overflow-y: auto;
+}
+.mobile-nav__close {
+  align-self: flex-end;
+  background: none;
+  border: none;
+  color: var(--warm-sand);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 12px 0 24px;
+  cursor: pointer;
+}
+.mobile-nav__link {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  padding: 14px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--warm-sand) !important;
+}
+.mobile-nav__link:first-of-type { border-top: none; }
+.mobile-nav__link--accent { color: var(--accent); }
 
 /* ---- Responsive (ported from the source design) ---- */
 @media (max-width: 860px) {
@@ -239,4 +279,7 @@ img { display: block; }
      Red flags) can overflow narrow phones — let them wrap and stack. */
   section [style*="white-space:nowrap"] { white-space: normal !important; }
   section [style*="align-items:flex-start;gap:12px"] { flex-direction: column !important; gap: 8px !important; }
+  /* Hamburger menu replaces the inline nav row + DM link */
+  .menu-toggle { display: flex; }
+  .topnav-links, .topnav-dm { display: none !important; }
 }
