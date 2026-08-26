@@ -191,6 +191,24 @@ a:hover { color: var(--almost-black); }
 
 img { display: block; }
 
+/* ---- Connect section social icons ---- */
+.social-icons {
+  display: flex;
+  gap: 20px;
+  padding-top: 4px;
+}
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--almost-black);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.social-icon:hover { color: var(--accent); }
+.social-icon svg { flex-shrink: 0; }
+
 /* ---- Mobile hamburger menu ---- */
 .menu-toggle {
   display: none;
