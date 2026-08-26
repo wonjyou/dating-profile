@@ -410,24 +410,22 @@ try {
 }
 
 // --- Red flag Lottie: plays once, the first time it scrolls into view.
-// The static emoji fallback stays in the DOM until the animation is
-// confirmed running, same pattern as the signature above. ---
+// Uses inline animationData (window.RED_FLAG_LOTTIE_DATA, loaded via
+// assets/lottie/red-flag.data.js) rather than lottie's path-based XHR
+// loader, so it doesn't depend on a network fetch succeeding. ---
 try {
   const container = document.getElementById('redflag-lottie');
-  const fallback = document.getElementById('redflag-fallback');
 
-  if (container && fallback && window.lottie) {
+  if (container && window.lottie && window.RED_FLAG_LOTTIE_DATA) {
     const anim = window.lottie.loadAnimation({
       container,
       renderer: 'svg',
       loop: false,
       autoplay: false,
-      path: 'assets/lottie/red-flag.json',
+      animationData: window.RED_FLAG_LOTTIE_DATA,
     });
 
     anim.addEventListener('DOMLoaded', () => {
-      fallback.style.display = 'none';
-
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         anim.goToAndStop(anim.totalFrames - 1, true);
         return;
@@ -445,10 +443,6 @@ try {
         { threshold: 0.5 }
       );
       observer.observe(container);
-    });
-
-    anim.addEventListener('data_failed', () => {
-      // fallback emoji stays visible — nothing to do
     });
   }
 } catch (err) {

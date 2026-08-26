@@ -308,7 +308,7 @@ a:hover { color: var(--almost-black); }
   z-index: 1;
   width: 100%;
   height: auto;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 3 / 4;
   background: var(--accent);
 }
 .hero__ticker {
