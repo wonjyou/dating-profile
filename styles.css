@@ -439,6 +439,29 @@ img { display: block; }
   section [style*="padding-top:120px"], section [style*="padding-top:60px"] { padding-top: 0 !important; }
   section img { height: auto !important; max-height: 68vh !important; }
   #top img { max-height: 62vh !important; }
+  /* The hero ticker-frame photo is absolutely positioned to fill its
+     own 16px-inset container (which itself sizes from .hero__frame's
+     aspect-ratio), not the viewport — the two rules above force it to
+     its intrinsic aspect ratio instead, leaving a blank gap at the
+     bottom of the frame. Restore full-height cover fit for it alone. */
+  .hero__photo-inset img { height: 100% !important; max-height: none !important; }
+  /* Same issue as the hero photo: the movie poster images are cover-fit
+     inside an aspect-ratio box via height:100%, which the rule above
+     breaks, leaving a gap between the poster and its title below it. */
+  section [style*="aspect-ratio"] img { height: 100% !important; max-height: none !important; }
+  /* "What I'm like" bullet rows (dot + text) collapse from 2 columns to
+     1 under the broad grid-template-columns override, dropping the dot
+     onto its own line above the text instead of beside it. */
+  section [style*="grid-template-columns:24px 1fr"] { grid-template-columns: 24px 1fr !important; }
+  /* Vitals / Status / Geography / Wiring stack into one column with no
+     row-gap (the desktop layout only needed column-gap), running each
+     group straight into the next with no breathing room. */
+  section [style*="gap:0 20px"] { row-gap: 32px !important; }
+  /* Signature + closing line sit in a two-column row on desktop
+     (left-aligned signature, right-aligned text); stacked full-width on
+     mobile they should both read centered instead of hugging the edges. */
+  #connect #signature-lottie { margin: 0 auto !important; }
+  #connect [style*="text-align:right"] { text-align: center !important; }
   #hobbies [style*="font-size:calc(min(64px"] { font-size: 34px !important; }
   #hobbies img { max-height: 200px !important; }
   #type h2, section h2 { font-size: 48px !important; }

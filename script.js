@@ -6,6 +6,7 @@
 function revealAll() {
   document.querySelectorAll('.reveal-line__inner').forEach((el) => {
     el.style.transform = 'translateY(0%)';
+    if (el.parentElement) el.parentElement.style.overflow = 'visible';
   });
   document.querySelectorAll('.reveal-img img').forEach((img) => {
     img.style.clipPath = 'inset(0 0 0% 0)';
@@ -42,6 +43,10 @@ try {
     revealAll();
   } else {
     // --- Heading line-reveal ---
+    // The parent .reveal-line keeps overflow:hidden only to mask the
+    // slide-up during the animation; left on permanently it clips any
+    // descender (g, y, p...) that sits below the line box. Switch it to
+    // visible once the reveal finishes.
     gsap.utils.toArray('.reveal-line__inner').forEach((el) => {
       gsap.to(el, {
         y: '0%',
@@ -50,6 +55,9 @@ try {
         scrollTrigger: {
           trigger: el,
           start: 'top 85%',
+        },
+        onComplete: () => {
+          if (el.parentElement) el.parentElement.style.overflow = 'visible';
         },
       });
     });
