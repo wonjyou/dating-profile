@@ -640,6 +640,10 @@ img { display: block; }
   #hobbies img { max-height: 200px !important; }
   #type h2, section h2 { font-size: 48px !important; }
   .kittytip { width: 180px; }
+  /* The "You" list top-aligns with the paragraphs beside it on desktop.
+     Stacked on mobile it has nothing to align to, so it keeps the offset
+     that used to separate it from the paragraph above. */
+  #type [style*="grid-column:7 / span 6"] { padding-top: 40px !important; }
   /* The deck is sized for a desktop viewport; shrink the stage and the
      card copy so a card plus its dots still fit above the fold. */
   .prompt-stage { height: 420px !important; }
