@@ -10,33 +10,38 @@ S3 plus a CloudFront invalidation.
 | CloudFront | `EQ1K46AQHXCKL` (serves `wonjyou.com` + `www.wonjyou.com`) |
 | AWS profile | default (`s3-access` user, account `746540890420`) |
 
-## Push the changed files
+```sh
+./deploy.sh --dry-run   # list what would upload, change nothing
+./deploy.sh             # upload what changed, then invalidate
+```
+
+That is the whole thing. The rest of this file is what the script does, for
+when you need to do it by hand or change how it works.
+
+## By hand
 
 ```sh
 aws s3 sync . s3://wonjyou.com/dating-profile/ \
   --exclude "*" --include "index.html" --include "styles.css" --include "script.js" \
   --cache-control "public, max-age=300"
 
+aws s3 sync assets/ s3://wonjyou.com/dating-profile/assets/ \
+  --cache-control "public, max-age=31536000, immutable"
+
 aws cloudfront create-invalidation \
   --distribution-id EQ1K46AQHXCKL --paths "/dating-profile/*"
 ```
 
-Run `aws s3 sync` with `--dryrun` first if you want to see what will move.
-
-## If assets changed too
-
-```sh
-aws s3 sync assets/ s3://wonjyou.com/dating-profile/assets/
-```
-
-Images, fonts, audio and the vendored JS libraries live under `assets/` and
-change rarely, so they are a separate sync rather than part of the line above.
-
 ## Notes
 
-- `--cache-control "public, max-age=300"` matches what the existing objects
-  carry. Without it, `aws s3 sync` uploads with no cache header at all.
-- The 5-minute max-age means the site self-heals even if you skip the
-  invalidation, but the invalidation makes the change immediate.
-- `node_modules/` is only used to fetch the vendor libraries into `assets/`.
-  It is gitignored and must never be synced.
+- The two `--cache-control` values are not decoration. They match what the
+  objects already in the bucket carry, and `aws s3 sync` uploads with **no**
+  cache header at all unless it is told one — so omitting them silently
+  strips the caching from whatever the deploy touched.
+- Pages get 5 minutes so a deploy goes live on its own even if the
+  invalidation is skipped. Assets get a year because they change rarely.
+- Assets are cached for a year and are *not* content-hashed (`hero.jpg`, not
+  `hero.a1b2c3.jpg`), so a replaced asset only reaches anyone once the
+  invalidation runs.
+- `node_modules/` is only used to fetch the vendored libraries into
+  `assets/vendor/`. It is gitignored and must never be synced.
