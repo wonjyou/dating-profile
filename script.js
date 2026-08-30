@@ -590,3 +590,219 @@ try {
 } catch (err) {
   console.error('Discord copy button failed to initialize:', err);
 }
+
+// --- Prompt cards: a stacked deck where one card sits front and centre,
+// its two neighbours fan out behind it, and the rest wait off-stage. The
+// active card flips to reveal its answer.
+//
+// The resting layout lives in the CSS, keyed off each card's data-pos. A
+// drag has to move between those states continuously, though, so while the
+// pointer is down this writes an interpolated transform straight onto every
+// card: the front card slides and tilts away under the finger while the
+// incoming one straightens up and grows into the centre. On release the
+// inline styles come off and the CSS transition carries the deck the rest
+// of the way to whichever card won. ---
+try {
+  const stage = document.querySelector('[data-prompt-stage]');
+
+  if (stage) {
+    const cards = Array.from(stage.querySelectorAll('[data-prompt-card]'));
+    const dots = Array.from(document.querySelectorAll('[data-prompt-dot]'));
+    const total = cards.length;
+
+    // The resting fan puts a neighbour 56% of a card-width out from the
+    // centre, so making that the length of one step keeps the card under
+    // the finger moving 1:1 with it.
+    const STEP_RATIO = 0.56;
+    // Fraction of a step the pointer has to cover to commit to the move.
+    const COMMIT = 0.4;
+
+    let active = 0;
+    let flipped = false;
+    // Set once a drag travels far enough to read as a swipe, so the click
+    // that follows the release does not also flip a card.
+    let swiped = false;
+
+    // Shortest signed distance around the loop, so card 0 sits next to the
+    // last card rather than seven slots away from it.
+    function offsetOf(index) {
+      let offset = index - active;
+      if (offset > total / 2) offset -= total;
+      if (offset < -total / 2) offset += total;
+      return offset;
+    }
+
+    function positionOf(index) {
+      const offset = offsetOf(index);
+      if (offset === 0) return 'active';
+      if (offset === -1) return 'prev';
+      if (offset === 1) return 'next';
+      return offset < 0 ? 'far-prev' : 'far-next';
+    }
+
+    function render() {
+      cards.forEach((card, i) => {
+        const pos = positionOf(i);
+        card.dataset.pos = pos;
+        card.classList.toggle('is-flipped', pos === 'active' && flipped);
+        // Only the active card is operable, so it alone takes a tab stop.
+        if (pos === 'active') {
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('role', 'button');
+          card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+        } else {
+          card.removeAttribute('tabindex');
+          card.removeAttribute('role');
+          card.removeAttribute('aria-pressed');
+        }
+      });
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('is-active', i === active);
+        dot.setAttribute('aria-current', i === active ? 'true' : 'false');
+      });
+    }
+
+    // The same three resting states the CSS defines, as numbers a drag can
+    // interpolate between: centre stage, fanned out one slot, parked off.
+    const SLOTS = [
+      { x: 0, rotate: 0, scale: 1, opacity: 1 },
+      { x: 56, rotate: 9, scale: 0.86, opacity: 0.45 },
+      { x: 70, rotate: 0, scale: 0.7, opacity: 0 },
+    ];
+
+    // `place` is a card's slot distance from the centre, fractional while a
+    // drag is in flight (0.4 = 40% of the way from centre out to the fan).
+    function frameFor(place) {
+      const distance = Math.min(Math.abs(place), 2);
+      const direction = place < 0 ? -1 : 1;
+      const near = distance <= 1;
+      const from = near ? SLOTS[0] : SLOTS[1];
+      const to = near ? SLOTS[1] : SLOTS[2];
+      const t = near ? distance : distance - 1;
+      const mix = (a, b) => a + (b - a) * t;
+      return {
+        transform:
+          'translateX(' + direction * mix(from.x, to.x) + '%)' +
+          ' rotate(' + direction * mix(from.rotate, to.rotate) + 'deg)' +
+          ' scale(' + mix(from.scale, to.scale) + ')',
+        opacity: mix(from.opacity, to.opacity),
+      };
+    }
+
+    // Paints the mid-drag deck. `progress` runs -1..1: negative means the
+    // pointer is heading left, pulling the next card towards the centre.
+    function paintDrag(progress) {
+      // Whichever card would land in the centre if the pointer let go now
+      // takes the top layer, so releasing never pops the stacking order.
+      const winner = progress <= -COMMIT ? 1 : progress >= COMMIT ? -1 : 0;
+
+      cards.forEach((card, i) => {
+        const offset = offsetOf(i);
+        const place = offset + progress;
+        const frame = frameFor(place);
+        card.style.transform = frame.transform;
+        card.style.opacity = String(frame.opacity);
+        card.style.zIndex =
+          offset === winner ? '3' : Math.abs(place) <= 1.5 ? '2' : '0';
+        card.style.pointerEvents = 'none';
+      });
+    }
+
+    // Hands the deck back to the CSS. Dropping .is-dragging first (and
+    // flushing that style change) restores the transition while the inline
+    // transforms still hold the cards where the finger left them, so
+    // clearing those transforms animates from there instead of jumping.
+    function settle() {
+      render();
+      stage.classList.remove('is-dragging');
+      void stage.offsetWidth;
+      cards.forEach((card) => {
+        card.style.transform = '';
+        card.style.opacity = '';
+        card.style.zIndex = '';
+        card.style.pointerEvents = '';
+      });
+    }
+
+    function pick(index) {
+      if (swiped) return;
+      if (index === active) {
+        flipped = !flipped;
+      } else {
+        active = index;
+        flipped = false;
+      }
+      render();
+    }
+
+    function step(direction) {
+      active = (active + direction + total) % total;
+      flipped = false;
+    }
+
+    cards.forEach((card, i) => {
+      card.addEventListener('click', () => pick(i));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          pick(i);
+        } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          step(e.key === 'ArrowRight' ? 1 : -1);
+          render();
+          cards[active].focus();
+        }
+      });
+    });
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => pick(i));
+    });
+
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      // Suppresses the text selection a horizontal drag across the card
+      // copy would otherwise start. Mouse only: on touch this would also
+      // cancel the compatibility click that a tap needs to flip a card.
+      if (e.pointerType === 'mouse') e.preventDefault();
+
+      const startX = e.clientX;
+      // Measured live, so the gesture stays 1:1 with the pointer at every
+      // viewport size (the cards are sized in vw below 460px wide).
+      const stepDistance = Math.max(1, cards[0].offsetWidth * STEP_RATIO);
+      let progress = 0;
+
+      swiped = false;
+      stage.classList.add('is-dragging');
+
+      const move = (ev) => {
+        const dx = ev.clientX - startX;
+        if (Math.abs(dx) > 8) swiped = true;
+        // Clamped to a single step: one gesture moves one card, however
+        // far the pointer keeps travelling.
+        progress = Math.max(-1, Math.min(1, dx / stepDistance));
+        paintDrag(progress);
+      };
+
+      const up = () => {
+        window.removeEventListener('pointermove', move);
+        window.removeEventListener('pointerup', up);
+        window.removeEventListener('pointercancel', up);
+        if (Math.abs(progress) >= COMMIT) step(progress < 0 ? 1 : -1);
+        settle();
+        // Released after the click event, so the guard survives long
+        // enough to swallow the click that ends a swipe.
+        setTimeout(() => {
+          swiped = false;
+        }, 0);
+      };
+
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', up);
+      window.addEventListener('pointercancel', up);
+    });
+
+    render();
+  }
+} catch (err) {
+  console.error('Prompt cards failed to initialize:', err);
+}

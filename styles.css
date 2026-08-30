@@ -434,6 +434,170 @@ img { display: block; }
 .mobile-nav__link:first-of-type { border-top: none; }
 .mobile-nav__link--accent { color: var(--accent); }
 
+/* ---- Prompt cards (flip-card carousel) ----
+   Ported from the source design's stacked-card deck: one active card in
+   the centre, its two neighbours fanned out behind it, everything else
+   parked off-stage. JS only sets data-pos on each card, so every resting
+   state lives here; the markup ships with the opening data-pos values so
+   the deck reads correctly before (and without) the script. */
+.prompt-stage {
+  position: relative;
+  height: 500px;
+  perspective: 1600px;
+  touch-action: pan-y;
+}
+
+.prompt-card {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: min(360px, 78vw);
+  height: 460px;
+  margin-left: calc(min(360px, 78vw) / -2);
+  cursor: grab;
+  /* Parked off-stage: the state every card falls back to. */
+  transition: transform 0.55s cubic-bezier(0.215, 0.61, 0.355, 1),
+    opacity 0.55s cubic-bezier(0.215, 0.61, 0.355, 1);
+  transform: translateX(70%) scale(0.7);
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.prompt-card[data-pos="active"] {
+  transform: translateX(0) rotate(0deg) scale(1);
+  opacity: 1;
+  z-index: 3;
+  pointer-events: auto;
+}
+
+.prompt-card[data-pos="prev"] {
+  transform: translateX(-56%) rotate(-9deg) scale(0.86);
+  opacity: 0.45;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.prompt-card[data-pos="next"] {
+  transform: translateX(56%) rotate(9deg) scale(0.86);
+  opacity: 0.45;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.prompt-card[data-pos="far-prev"] {
+  transform: translateX(-70%) scale(0.7);
+}
+
+.prompt-card[data-pos="far-next"] {
+  transform: translateX(70%) scale(0.7);
+}
+
+/* A drag paints its own interpolated transform onto every card frame by
+   frame (see script.js), so the settle transition steps aside until the
+   pointer comes back up. */
+.prompt-stage.is-dragging .prompt-card { transition: none; cursor: grabbing; }
+
+.prompt-card__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.215, 0.61, 0.355, 1);
+  transform: rotateY(0deg);
+}
+
+.prompt-card.is-flipped .prompt-card__inner { transform: rotateY(180deg); }
+
+.prompt-card__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  padding: 28px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.prompt-card__face--front {
+  background: var(--warm-sand);
+  color: var(--almost-black);
+}
+
+.prompt-card__face--back {
+  transform: rotateY(180deg);
+  background: var(--accent);
+  color: var(--peach-cream);
+  gap: 16px;
+}
+
+.prompt-card__eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.prompt-card__eyebrow--accent { color: var(--accent); }
+.prompt-card__eyebrow--dark { color: var(--almost-black); }
+
+.prompt-card__question {
+  display: grid;
+  align-content: center;
+  font-size: calc(34px * var(--dscale));
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  text-wrap: pretty;
+}
+
+.prompt-card__hint {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--dark-grey);
+  visibility: hidden;
+}
+
+/* Only the front-and-centre card is clickable, so only it advertises it. */
+.prompt-card[data-pos="active"] .prompt-card__hint { visibility: visible; }
+
+.prompt-card__answer {
+  margin: 0;
+  align-self: center;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.prompt-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 48px;
+}
+
+.prompt-dots__dot {
+  width: 34px;
+  height: 3px;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  background: rgba(254, 233, 206, 0.25);
+  transition: background 0.3s ease;
+}
+
+.prompt-dots__dot.is-active { background: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .prompt-card,
+  .prompt-card__inner,
+  .prompt-dots__dot { transition: none; }
+}
+
 /* ---- Responsive (ported from the source design) ---- */
 @media (max-width: 860px) {
   #page { padding-left: 0 !important; }
@@ -476,6 +640,12 @@ img { display: block; }
   #hobbies img { max-height: 200px !important; }
   #type h2, section h2 { font-size: 48px !important; }
   .kittytip { width: 180px; }
+  /* The deck is sized for a desktop viewport; shrink the stage and the
+     card copy so a card plus its dots still fit above the fold. */
+  .prompt-stage { height: 420px !important; }
+  .prompt-card { height: 400px !important; }
+  .prompt-card__question { font-size: 26px !important; }
+  #prompts { padding-top: 64px !important; padding-bottom: 64px !important; }
   /* Section headers pairing a big label + nowrap eyebrow (Two truths,
      Red flags) can overflow narrow phones — let them wrap and stack. */
   section [style*="white-space:nowrap"] { white-space: normal !important; }
