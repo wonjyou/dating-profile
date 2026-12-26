@@ -135,7 +135,7 @@
     </div>
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:32px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:28px">
       <div><div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#FFB261;padding-bottom:8px">Height</div><div style="font-size:calc(30px * var(--dscale));font-weight:800;letter-spacing:-0.03em"><span class="infowrap">5&#39;5&quot;<span class="infomark">?</span><span class="infotip">Height doesn&#39;t matter to me. I hope it doesn&#39;t for you too.</span></span></div></div>
-      <div><div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#FFB261;padding-bottom:8px">Age</div><div style="font-size:calc(30px * var(--dscale));font-weight:800;letter-spacing:-0.03em">48</div></div>
+      <div><div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#FFB261;padding-bottom:8px">Age</div><div style="font-size:calc(30px * var(--dscale));font-weight:800;letter-spacing:-0.03em"><span data-age>49</span></div></div>
       <div><div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#FFB261;padding-bottom:8px">Based</div><div style="font-size:calc(30px * var(--dscale));font-weight:800;letter-spacing:-0.03em">ATL</div></div>
       <div><div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#FFB261;padding-bottom:8px">From</div><div style="font-size:calc(30px * var(--dscale));font-weight:800;letter-spacing:-0.03em">Chicago</div></div>
     </div>
@@ -143,7 +143,7 @@
       <div style="display:flex;flex-direction:column">
         <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:-0.02em;color:var(--accent);padding-bottom:12px">Vitals</div>
         <div style="border-top:1px solid rgba(255,255,255,0.08);padding:10px 0;font-size:18px">165cm</div>
-        <div style="border-top:1px solid rgba(255,255,255,0.08);padding:10px 0;font-size:18px">48 years old</div>
+        <div style="border-top:1px solid rgba(255,255,255,0.08);padding:10px 0;font-size:18px"><span data-age>49</span> years old</div>
         <div style="border-top:1px solid rgba(255,255,255,0.08);padding:10px 0;font-size:18px">Korean, US citizen</div>
         <div style="border-top:1px solid rgba(255,255,255,0.08);padding:10px 0;font-size:18px">MS Computer Science, UCLA; BS Math</div>
         <div style="border-top:1px solid rgba(255,255,255,0.08);padding:10px 0;font-size:18px">Blood type O+</div>
@@ -539,5 +539,13 @@
   <script src="assets/vendor/lottie.min.js"></script>
   <script src="assets/lottie/red-flag.data.js"></script>
   <script src="script.js" defer></script>
+  <script>
+    // Age from birth date (mid-November 1977): goes up each November 15.
+    (function () {
+      var now = new Date();
+      var age = now.getFullYear() - 1977 - (now.getMonth() < 10 || (now.getMonth() === 10 && now.getDate() < 15) ? 1 : 0);
+      document.querySelectorAll("[data-age]").forEach(function (el) { el.textContent = age; });
+    })();
+  </script>
 </body>
 </html>
